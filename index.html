@@ -4435,6 +4435,7 @@ const DV_COLS_WIP_REVENUE = [
   { key:'etdEtaNew',           label:'ETD/ETA New',       date:true        },
   { key:'charge',              label:'Charge'                              },
   { key:'unbilledRevenue',     label:'Unbilled Revenue',  num:true         },
+  { key:'masterNo',            label:'Master No.'                          },
   { key:'receivableFrom',      label:'Receivable From'                     },
   { key:'jobDate',              label:'Job Date',         date:true         },
   { key:'organization',        label:'Organization'                        },
@@ -4457,6 +4458,7 @@ const DV_COLS_WIP_COST = [
   { key:'etdEtaNew',           label:'ETD/ETA New',       date:true        },
   { key:'charge',              label:'Charge'                              },
   { key:'unpostedCost',        label:'Unposted Cost',     num:true         },
+  { key:'masterNo',            label:'Master No.'                          },
   { key:'payableTo',           label:'Payable To'                          },
   { key:'jobDate',              label:'Job Date',         date:true         },
   { key:'organization',        label:'Organization'                        },
@@ -5907,7 +5909,25 @@ function applyZoneLookup() {
     if (!(r.zone in names)) names[r.zone] = currentZoneName(r.zone);
     r.zone = names[r.zone];
   }));
+  applyMasterNo();  // here because every data load (first, refresh, silent re-fetch) runs this step
   console.log('[applyZoneLookup] mapping:', Object.keys(byRep).length, 'reps,', Object.keys(byLocation).length, 'locations | SRR zoned:', (rawSRR||[]).length, '| ETD/ETA zoned:', (rawWIP||[]).length);
+}
+
+// Billing Pendency / Pending Cost list ETD/ETA charge lines, which don't carry
+// the Master No. - copy it from the job's own row (JPA) by job number. A value
+// already on the line wins; a job with several masters shows them all.
+function applyMasterNo() {
+  const jobKey = r => String(r.shipmentId || '').trim().toUpperCase();
+  const byJob = {};
+  (rawSRR || []).forEach(r => {
+    const no = String(r.masterNo ?? '').trim();
+    if (jobKey(r) && no) (byJob[jobKey(r)] = byJob[jobKey(r)] || new Set()).add(no);
+  });
+  (rawWIP || []).forEach(r => {
+    if (String(r.masterNo ?? '').trim()) return;
+    const nos = byJob[jobKey(r)];
+    if (nos) r.masterNo = [...nos].join(', ');
+  });
 }
 
 async function loadData() {
