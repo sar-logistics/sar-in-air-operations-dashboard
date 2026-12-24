@@ -25,6 +25,12 @@ export default async function handler(req, res) {
       const r   = await col.bulkWrite(ops, { ordered: false });
       return res.status(200).json({ result: r });
     }
+    if (action === 'deleteOne') {
+      // Only used to remove a user; an empty filter would delete an arbitrary record
+      if (collection !== 'users' || typeof filter.email !== 'string' || !filter.email) return res.status(400).json({ error: 'deleteOne needs a user email' });
+      const r = await col.deleteOne({ email: filter.email });
+      return res.status(200).json({ result: r });
+    }
     if (action === 'deleteMany') { const r = await col.deleteMany(filter); return res.status(200).json({ result: r }); }
     if (action === 'countDocuments') { const n = await col.countDocuments(filter); return res.status(200).json({ count: n }); }
     return res.status(400).json({ error: 'Unknown action' });
