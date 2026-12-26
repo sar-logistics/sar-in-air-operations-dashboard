@@ -1,8 +1,8 @@
 import { MongoClient } from 'mongodb';
+import { DB, requireAccess } from './_auth.js';
 
 const uri    = process.env.MONGO_URI;
 const SECRET = process.env.BATCH_SECRET;
-const DB     = 'sar-in-air-ops';
 const TTL_MS = 6 * 60 * 60 * 1000; // 6 hrs
 
 let mongoClient;
@@ -15,6 +15,15 @@ async function getClient() {
 }
 
 let cache = { data: null, builtAt: null };
+
+// A push empties the cache only of the server copy that received it, and staging never receives one
+// (the data goes to the live site). So each load asks when data last arrived: every push wipes and
+// re-inserts the records, and the newest record's creation time (from its ObjectId) is that time.
+async function newestPush(db) {
+  const newest = await Promise.all(['air_ops_export', 'air_ops_import', 'air_ops_etdeta'].map(name =>
+    db.collection(name).find({}, { projection: { _id: 1 } }).sort({ _id: -1 }).limit(1).next()));
+  return Math.max(0, ...newest.map(d => d && d._id && d._id.getTimestamp ? d._id.getTimestamp().getTime() : 0));
+}
 
 async function buildCache(db) {
   console.log('[AIR-OPS] Building cache...');
@@ -72,11 +81,16 @@ export default async function handler(req, res) {
   }
 
   if (req.method === 'GET') {
+    res.setHeader('Cache-Control', 'no-store');
+    const { ping, forceRefresh } = req.query || {};
+    if (ping) return res.status(200).json({ ok: true });   // keeps the function warm: no data
     try {
-      const now = new Date();
-      if (!cache.data || !cache.builtAt || (now - new Date(cache.builtAt)) > TTL_MS) {
-        const c  = await getClient();
-        const db = c.db(DB);
+      const c = await getClient();
+      // Only a signed-in dashboard user or the data sync script
+      if (!await requireAccess(c, req, res, { allowScript: true })) return;
+      const db = c.db(DB), now = new Date();
+      if (forceRefresh || !cache.data || !cache.builtAt || (now - new Date(cache.builtAt)) > TTL_MS
+          || await newestPush(db) > new Date(cache.lastSyncAt || 0).getTime()) {
         await buildCache(db);
       }
       res.setHeader('X-Cache', 'HIT');
