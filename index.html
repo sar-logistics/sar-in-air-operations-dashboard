@@ -1006,6 +1006,54 @@ tr:hover td:first-child,tr:hover td.col-grand{background:#f8fbff}
 .dvc-btns span{flex:1}
 .dvc-btns button{border:1px solid #e2e8f0;border-radius:6px;background:#fff;color:#475569;padding:3px 10px;font:inherit;font-size:11px;cursor:pointer}
 .dvc-btns .dvc-save{background:#1F3A6E;border-color:#1F3A6E;color:#fff}
+.dvc-hist{display:flex;align-items:center;gap:4px;margin-top:3px;padding:2px 6px 2px 0;border:none;background:none;font:inherit;font-size:10.5px;font-weight:600;color:#1D4E73;cursor:pointer}
+.dvc-hist:hover,.dvc-hist:focus-visible{text-decoration:underline}
+/* Comments section: list of shipments on the left, one shipment's comments on the right */
+.cm-page{display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);gap:16px;height:calc(100vh - 92px);min-height:420px}
+.cm-card{display:flex;flex-direction:column;min-height:0;background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.cm-find{padding:14px;border-bottom:1px solid var(--border)}
+.cm-find label{display:block;font-size:15px;font-weight:700;color:var(--text1);margin-bottom:8px}
+.cm-find input{width:100%;box-sizing:border-box;padding:9px 12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;font-size:13px;color:#0f172a;background:#fff}
+.cm-find input:focus,.cm-new textarea:focus{outline:2px solid #3b82f6;outline-offset:-1px;border-color:#3b82f6}
+.cm-list{flex:1;min-height:0;overflow-y:auto}
+.cm-sub{padding:9px 14px 7px;font-size:11.5px;font-weight:600;color:var(--text2);background:#F8FAFC;border-bottom:1px solid var(--border)}
+.cm-row{display:block;width:100%;padding:11px 14px;border:none;border-bottom:1px solid var(--border);background:none;font:inherit;text-align:left;cursor:pointer}
+.cm-row:hover{background:#F5F8FC}
+.cm-row:focus-visible{outline:2px solid #3b82f6;outline-offset:-2px}
+.cm-row[aria-current=true]{background:#E8F0FA}
+.cm-row b{font-size:13px;color:#1F3A6E}
+.cm-row .cm-when{float:right;font-size:11px;color:#64748b}
+.cm-row .cm-last{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px;font-size:12.5px;line-height:1.45;color:#334155;overflow-wrap:anywhere}
+.cm-row .cm-who{display:block;margin-top:3px;font-size:11px;color:#64748b}
+.cm-gone{font-style:italic;color:#64748b}
+.cm-none{padding:36px 24px;text-align:center;font-size:13px;line-height:1.5;color:var(--text2)}
+.cm-thread{flex:1;min-height:0;display:flex;flex-direction:column}
+.cm-head{padding:14px 18px;border-bottom:1px solid var(--border)}
+.cm-head b{font-size:16px;color:var(--text1)}
+.cm-head span{display:block;margin-top:2px;font-size:12px;color:var(--text2)}
+.cm-new{padding:14px 18px;border-bottom:1px solid var(--border)}
+.cm-new textarea{width:100%;min-height:66px;box-sizing:border-box;padding:9px 12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;font-size:13px;line-height:1.45;color:#0f172a;background:#fff;resize:vertical}
+.cm-new div{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:11.5px;color:#64748b}
+.cm-new div span{flex:1}
+.cm-new .err{color:#b91c1c;font-weight:600}
+.cm-new button{padding:8px 16px;border:none;border-radius:8px;background:#1F3A6E;color:#fff;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.cm-new button:disabled{opacity:.5;cursor:default}
+.cm-hist{flex:1;min-height:0;overflow-y:auto;padding:14px 18px}
+.cm-hist h4{margin:0 0 10px;font-size:12.5px;font-weight:700;color:var(--text1)}
+.cm-item{padding:0 0 14px 14px;margin-left:4px;border-left:2px solid #E2E8F0;position:relative}
+.cm-item:last-child{border-left-color:transparent}
+.cm-item::before{content:'';position:absolute;left:-6px;top:4px;width:10px;height:10px;border-radius:50%;background:#CBD5E1}
+.cm-item.now::before{background:#1F3A6E}
+.cm-item p{margin:3px 0 0;font-size:13px;line-height:1.5;color:#1e293b;white-space:pre-wrap;overflow-wrap:anywhere}
+.cm-item small{font-size:11.5px;color:#64748b}
+.cm-item small b{color:#334155}
+.cm-item small i{font-style:normal;font-weight:600;color:#1F3A6E}
+#cmOverlay{position:fixed;inset:0;z-index:1900;display:none;align-items:center;justify-content:center;background:rgba(15,31,46,.45)}
+#cmOverlay.open{display:flex}
+.cm-box{position:relative;display:flex;flex-direction:column;width:min(560px,calc(100vw - 32px));height:min(620px,calc(100vh - 64px));background:#fff;border-radius:16px;box-shadow:0 24px 48px -12px rgba(15,31,46,.45);overflow:hidden}
+.cm-x{position:absolute;right:12px;top:12px;width:32px;height:32px;border:none;border-radius:8px;background:none;font-size:18px;color:#475569;cursor:pointer}
+.cm-x:hover{background:#EEF4FB}
+@media(max-width:900px){.cm-page{grid-template-columns:1fr;height:auto}.cm-list{max-height:320px}}
 /* Column filter dropdown */
 .dv-col-dd{position:fixed;min-width:240px;max-width:300px;background:#fff;border:1px solid #e2e8f0;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.18);z-index:9999;display:none;flex-direction:column;overflow:hidden}
 .dv-col-dd.open{display:flex}
@@ -1309,6 +1357,9 @@ tr:hover td:first-child,tr:hover td.col-grand{background:#f8fbff}
       <div id="sec-summary-body" style="display:block;max-height:none!important">
         <div class="nav-item" data-tooltip="Summary — Overall dashboard overview" onclick="setPage('summary','Summary','Summary',this)" id="nav-summary">
           <i class="ti ti-layout-dashboard"></i><span class="nav-item-label">Summary</span>
+        </div>
+        <div class="nav-item" data-tooltip="Comments on shipments, with their history" onclick="setPage('comments','Comments','Comments',this)" id="nav-comments">
+          <i class="ti ti-message-2"></i><span class="nav-item-label">Comments</span>
         </div>
       </div>
 
@@ -1929,6 +1980,15 @@ tr:hover td:first-child,tr:hover td.col-grand{background:#f8fbff}
       <div class="page" id="page-irn-inv"><div class="ph-wrap"><i class="ti ti-alert-triangle"></i><p>Invoice IRN failed/missing — coming soon</p></div></div>
       <div class="page" id="page-irn-cn"><div class="ph-wrap"><i class="ti ti-receipt-off"></i><p>Credit note IRN missing — coming soon</p></div></div>
       
+      <div class="page" id="page-comments">
+        <div class="cm-page">
+          <div class="cm-card">
+            <div class="cm-find"><label for="cmFind">Comments</label><input id="cmFind" type="search" placeholder="Shipment number, comment or name" autocomplete="off" oninput="cmPageDraw()"></div>
+            <div class="cm-list" id="cmList"></div>
+          </div>
+          <div class="cm-card"><div class="cm-thread" id="cmThread"></div></div>
+        </div>
+      </div>
       <div class="page" id="page-teams"><div class="ph-wrap"><i class="ti ti-users"></i><p>Loading teams…</p></div></div>
       <div class="page" id="page-usage" style="height:100%">
         <div style="padding:20px 24px 0;height:100%;box-sizing:border-box;display:flex;flex-direction:column">
@@ -2848,6 +2908,7 @@ function signOut() {
   clearSession();
   sessionCall({ action: 'logout' }).catch(() => {});
   try { google.accounts.id.disableAutoSelect(); } catch (e) {}
+  cmClose(); cmSel = null; dvComments = {}; Object.keys(cmDraft).forEach(k => delete cmDraft[k]);
   currentUser = null; currentRole = null; allSRR = []; rawSRR = []; rawWIP = [];
   closeDetailPanel(); showHome();
   if (window.scanPendencies) window.scanPendencies();   // empties the bell
@@ -2997,6 +3058,7 @@ function setPage(pageId, title, group, el) {
   document.getElementById('tbTitle').textContent = title;
   document.getElementById('tbGroup').textContent = group;
   if (pageId === 'admin') loadAdminPanel();
+  if (pageId === 'comments') { cmPageDraw(); dvcLoad(); }
   if (pageId === 'teams') renderTeams();
   if (pageId === 'usage') loadUsageAnalytics();
   if (pageId === 'feedback') loadFeedback();
@@ -5196,7 +5258,7 @@ const DV_COLS_JPA_ENRICHED = [
 
 // ── SHIPMENT COMMENTS ─────────────────────────────────────────
 // One comment per shipment, shared by all users and all reports. Collection shipment_comments:
-// { _id: shipment no, comment, byName, byEmail, updatedAt }. Second column of every detailed view.
+// { _id: shipment no, comment, byName, byEmail, updatedAt, history }. Second column of every detailed view.
 const DV_COL_COMMENT = { key:'_comment', label:'Comment', comment:true };
 const DVC_MAX = 500;
 let dvComments = {};      // shipment no -> saved document
@@ -5217,7 +5279,7 @@ async function dvcLoad() {
     const old = dvComments; dvComments = {};
     docs.forEach(d => { dvComments[d._id] = d; });
     const changed = new Set([...Object.keys(old), ...Object.keys(dvComments)].filter(k => (old[k] || {}).updatedAt !== (dvComments[k] || {}).updatedAt));
-    dvcRepaint(changed);
+    dvcRepaint(changed); cmRedraw();
   } catch (e) {
     if (currentUser) showToast('Comments could not be loaded', 'Close and reopen the list to try again.');
   }
@@ -5231,13 +5293,13 @@ function dvcRepaint(ships) {
 // Comments are typed by people: always escaped, never treated as HTML
 function dvcCell(ship) {
   if (!ship) return '<span style="color:#cbd5e1">—</span>';
-  const u = dvcUnsaved[ship], d = dvComments[ship], text = u ? u.text : (d && d.comment) || '';
+  const u = dvcUnsaved[ship], d = dvComments[ship], text = u ? u.text : (d && d.comment) || '', n = cmHistory(ship).length;
   let note = '';
   if (u) note = u.status === 'saving' ? '<span class="dvc-by">Saving…</span>'
     : u.status === 'conflict' ? `<span class="dvc-by err">Not saved: ${d && d.comment ? esc(d.byName || 'someone') + ' changed it to “' + esc(d.comment) + '”' : 'someone else removed it'}. Click to review.</span>`
     : '<span class="dvc-by err">Not saved. Click to try again.</span>';
   else if (text) note = `<span class="dvc-by">${esc(d.byName || d.byEmail || '')} · ${esc(formatDvDate(d.updatedAt) || '')}</span>`;
-  return `<button type="button" class="dvc-view" title="${text ? 'Edit comment' : 'Add a comment'}"><span class="dvc-text">${text ? esc(text) : '<span class="dvc-add">' + (u ? '(empty)' : 'Add comment') + '</span>'}${note}</span><i class="ti ti-pencil"></i></button>`;
+  return `<button type="button" class="dvc-view" title="${text ? 'Edit comment' : 'Add a comment'}"><span class="dvc-text">${text ? esc(text) : '<span class="dvc-add">' + (u ? '(empty)' : 'Add comment') + '</span>'}${note}</span><i class="ti ti-pencil"></i></button>${n ? `<button type="button" class="dvc-hist" data-ship="${esc(ship)}"><i class="ti ti-history"></i>History (${n})</button>` : ''}`;
 }
 function dvcEdit(td) {
   const ship = td.dataset.ship, u = dvcUnsaved[ship], d = dvComments[ship];
@@ -5265,8 +5327,9 @@ async function dvcSave(ship, text, base) {
   try {
     // Only replaces the version this user was looking at. If someone changed it meanwhile nothing
     // matches, and the insert that follows is refused because the shipment already has a comment.
-    await dvcApi({ action: 'updateOne', filter: { _id: ship, updatedAt: base }, update: { $set: doc } });
-    dvComments[ship] = Object.assign({ _id: ship }, doc);
+    const w = cmUpdate(ship, doc);
+    await dvcApi({ action: 'updateOne', filter: { _id: ship, updatedAt: base }, update: w.update });
+    dvComments[ship] = w.saved;
     delete dvcUnsaved[ship];
   } catch (err) {
     u.status = 'failed';
@@ -5282,12 +5345,134 @@ async function dvcSave(ship, text, base) {
   }
   dvcRepaint(new Set([ship]));
 }
+// ── COMMENTS SECTION AND HISTORY ─────────────────────────────
+// Every saved version is also added to the document's history: [{ text, byName, byEmail, at }], oldest
+// first, in the same write, so the two cannot differ. An empty text means the comment was removed.
+// Comments saved before the history existed count as their own first version.
+function cmMissing(d) { return d && d.comment && !(d.history || []).some(h => h.at === d.updatedAt) ? [{ text: d.comment, byName: d.byName || '', byEmail: d.byEmail || '', at: d.updatedAt }] : []; }
+function cmHistory(ship) { const d = dvComments[ship]; return d ? [...(d.history || []), ...cmMissing(d)] : []; }
+function cmUpdate(ship, doc) {
+  const add = [...cmMissing(dvComments[ship]), { text: doc.comment, byName: doc.byName, byEmail: doc.byEmail, at: doc.updatedAt }];
+  return { update: { $set: doc, $push: { history: { $each: add } } }, saved: Object.assign({ _id: ship }, doc, { history: [...((dvComments[ship] || {}).history || []), ...add] }) };
+}
+function cmTime(v) {
+  const d = new Date(v);
+  return isNaN(d) ? '' : d.toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true });
+}
+let cmSel = null;        // shipment open on the Comments page
+const cmDraft = {}, cmBusy = {}, cmError = {};   // by shipment no
+// Only shipments this person can see. Those no longer in the data are shown to roles that see all jobs.
+function cmJobs() { const m = new Map(); allSRR.forEach(r => m.set(dvShip(r), r)); return m; }
+function cmVisible(jobs) {
+  const all = SEE_ALL_DATA_ROLES.includes(shownRole()), known = all ? new Set(rawSRR.map(dvShip)) : null;
+  return Object.keys(dvComments).filter(s => cmHistory(s).length && (jobs.has(s) || (all && !known.has(s))));
+}
+function cmPageDraw() {
+  const list = document.getElementById('cmList');
+  if (!list || !document.getElementById('page-comments').classList.contains('active')) return;
+  const jobs = cmJobs(), q = document.getElementById('cmFind').value.trim().toLowerCase(), mine = cmVisible(jobs);
+  const has = s => String(s || '').toLowerCase().includes(q);
+  const found = mine.filter(s => !q || has(s) || has((jobs.get(s) || {}).jobOwner) || cmHistory(s).some(h => has(h.text) || has(h.byName)))
+    .sort((a, b) => String(dvComments[b].updatedAt).localeCompare(String(dvComments[a].updatedAt)));
+  const row = (s, inner) => `<button type="button" class="cm-row" data-ship="${esc(s)}" aria-current="${s === cmSel}">${inner}</button>`;
+  let html = '';
+  if (found.length) {
+    html += `<div class="cm-sub">${found.length.toLocaleString()} shipment${found.length === 1 ? '' : 's'} with comments${found.length > 200 ? ', latest 200 shown' : ''}</div>` + found.slice(0, 200).map(s => {
+      const d = dvComments[s], n = cmHistory(s).length;
+      return row(s, `<span class="cm-when">${esc(formatDvDate(d.updatedAt) || '')}</span><b>${esc(s)}</b><span class="cm-last">${d.comment ? esc(d.comment) : '<span class="cm-gone">Comment removed</span>'}</span><span class="cm-who">${esc(d.byName || d.byEmail || '')}${n > 1 ? ' · ' + n + ' in history' : ''}</span>`);
+    }).join('');
+  }
+  // Searching a shipment number also finds shipments without a comment, to add the first one
+  if (q.length >= 3) {
+    const have = new Set(mine), fresh = [...jobs.keys()].filter(s => s && !have.has(s) && has(s));
+    if (fresh.length) html += `<div class="cm-sub">No comments yet${fresh.length > 20 ? ' (first 20 of ' + fresh.length.toLocaleString() + ')' : ''}</div>` +
+      fresh.slice(0, 20).map(s => row(s, `<b>${esc(s)}</b><span class="cm-who">${esc(cmFacts(jobs.get(s)))}</span>`)).join('');
+  }
+  list.innerHTML = html || `<div class="cm-none">${!rawSRR.length ? 'Loading shipments…' : q ? 'Nothing matches. To comment on a shipment, type at least 3 characters of its number.' : 'No comments yet. Search a shipment number above to add the first one.'}</div>`;
+  if (cmSel && !jobs.has(cmSel) && !mine.includes(cmSel)) cmSel = null;
+  cmThread(document.getElementById('cmThread'), cmSel, jobs);
+}
+function cmFacts(r) { return r ? [lobOf(r), r.branch || r.location, r.jobOwner, r.etdEtaNew || r.etd ? 'ETD/ETA ' + formatDvDate(r.etdEtaNew || r.etd) : ''].filter(Boolean).join(' · ') : 'Not in the current data'; }
+// Draws one shipment's comments. The text box is kept while the same shipment stays open.
+function cmThread(el, ship, jobs) {
+  if (!ship) { el.dataset.ship = ''; el.innerHTML = '<div class="cm-none">Choose a shipment to see its comments, or search a shipment number to add one.</div>'; return; }
+  if (el.dataset.ship !== ship) {
+    el.dataset.ship = ship;
+    el.innerHTML = `<div class="cm-head"><b>${esc(ship)}</b><span>${esc(cmFacts((jobs || cmJobs()).get(ship)))}</span></div>
+      <div class="cm-new"><textarea maxlength="${DVC_MAX}" aria-label="New comment for ${esc(ship)}" placeholder="Write a comment…"></textarea><div><span></span><button type="button">Add comment</button></div></div><div class="cm-hist"></div>`;
+    el.querySelector('textarea').value = cmDraft[ship] || '';
+  }
+  cmButton(el);
+  const h = cmHistory(ship).reverse();
+  el.querySelector('.cm-hist').innerHTML = h.length ? '<h4>History</h4>' + h.map((x, i) =>
+    `<div class="cm-item${i ? '' : ' now'}"><small><b>${esc(x.byName || x.byEmail || 'Unknown')}</b> · ${esc(cmTime(x.at))}${!i && x.text ? ' · <i>Current</i>' : ''}</small><p>${x.text ? esc(x.text) : '<span class="cm-gone">Comment removed</span>'}</p></div>`).join('')
+    : '<div class="cm-none">No comments on this shipment yet.</div>';
+}
+function cmButton(el) {
+  const s = el.dataset.ship, ta = el.querySelector('textarea'), note = el.querySelector('.cm-new span'), b = el.querySelector('.cm-new button');
+  b.disabled = !!cmBusy[s] || !ta.value.trim(); ta.readOnly = !!cmBusy[s];
+  note.className = cmError[s] ? 'err' : '';
+  note.textContent = cmBusy[s] ? 'Saving…' : cmError[s] || 'Enter to save, Shift+Enter for a new line';
+}
+function cmRedraw() {
+  cmPageDraw();
+  const box = document.querySelector('#cmOverlay.open .cm-thread');
+  if (box) cmThread(box, box.dataset.ship);
+}
+async function cmAdd(el) {
+  const ship = el.dataset.ship, ta = el.querySelector('textarea'), text = ta.value.trim();
+  if (!ship || !text || cmBusy[ship] || !currentUser) return;
+  cmBusy[ship] = true; delete cmError[ship]; cmButton(el);
+  const doc = { comment: text, byName: currentUser.name || currentUser.email, byEmail: currentUser.email, updatedAt: new Date().toISOString() };
+  const send = () => { const u = cmUpdate(ship, doc); return dvcApi({ action: 'updateOne', filter: { _id: ship }, update: u.update }).then(() => u.saved); };
+  let ok = false;
+  try {
+    // Two first comments at the same moment: the second is refused once, then added after the first
+    try { dvComments[ship] = await send(); } catch (e) { if (!/E11000/.test(e.message)) throw e; dvComments[ship] = await send(); }
+    ok = true;
+  } catch (e) {}
+  // The latest from the database: what others added meanwhile, or our own save when only its answer was lost
+  try {
+    const now = (await dvcApi({ action: 'findOne', filter: { _id: ship } })).document;
+    if (now) { dvComments[ship] = now; ok = ok || (now.history || []).some(h => h.at === doc.updatedAt && h.byEmail === doc.byEmail); }
+  } catch (e) {}
+  delete cmBusy[ship];
+  if (ok) {
+    delete cmDraft[ship];
+    document.querySelectorAll('.cm-thread').forEach(t => { if (t.dataset.ship === ship && t.querySelector('textarea')) t.querySelector('textarea').value = ''; });
+  } else cmError[ship] = 'Not saved. Your text is kept, please try again.';
+  dvcRepaint(new Set([ship])); cmRedraw();
+}
+function cmOpen(ship) {
+  document.getElementById('cmOverlay').classList.add('open');
+  const box = document.querySelector('#cmOverlay .cm-thread');
+  box.dataset.ship = ''; cmThread(box, ship);
+  box.querySelector('textarea').focus();
+}
+function cmClose() { document.getElementById('cmOverlay').classList.remove('open'); }
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('cmList').addEventListener('click', e => {
+    const r = e.target.closest('.cm-row'); if (!r) return;
+    cmSel = r.dataset.ship; cmPageDraw();
+    document.querySelector('#cmThread textarea').focus();
+  });
+  document.querySelectorAll('.cm-thread').forEach(el => {
+    el.addEventListener('input', () => { cmDraft[el.dataset.ship] = el.querySelector('textarea').value; delete cmError[el.dataset.ship]; cmButton(el); });
+    el.addEventListener('keydown', e => { if (e.target.matches('textarea') && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); cmAdd(el); } });
+    el.addEventListener('click', e => { if (e.target.closest('.cm-new button')) cmAdd(el); });
+  });
+});
+// Escape closes the history only, not the detailed view behind it
+window.addEventListener('keydown', e => { if (e.key === 'Escape' && document.querySelector('#cmOverlay.open')) { e.stopPropagation(); cmClose(); } }, true);
+// Other people's comments appear while the page is open
+setInterval(() => { if (currentUser && !document.hidden && document.querySelector('#page-comments.active,#cmOverlay.open')) dvcLoad(); }, 60000);
 (function () {
   const body = document.getElementById('dvTbody');
   body.addEventListener('mousedown', e => { if (e.target.closest('[data-dvc]')) e.preventDefault(); });  // keep focus: no save on blur
   body.addEventListener('click', e => {
-    const b = e.target.closest('[data-dvc]'), v = e.target.closest('.dvc-view');
-    if (b) dvcClose(b.dataset.dvc === 'save'); else if (v) dvcEdit(v.closest('td'));
+    const b = e.target.closest('[data-dvc]'), v = e.target.closest('.dvc-view'), h = e.target.closest('.dvc-hist');
+    if (h) cmOpen(h.dataset.ship);
+    else if (b) dvcClose(b.dataset.dvc === 'save'); else if (v) dvcEdit(v.closest('td'));
   });
   body.addEventListener('keydown', e => {
     if (!dvcEditing || e.target !== dvcEditing.ta || e.isComposing) return;
@@ -8296,6 +8481,9 @@ function renderOrgChart() {
 }
 </script>
 <!-- Message Center: notifications that were not seen in the bell -->
+<div id="cmOverlay" onclick="if(event.target===this)cmClose()">
+  <div class="cm-box" role="dialog" aria-modal="true" aria-label="Comment history"><div class="cm-thread"></div><button type="button" class="cm-x" aria-label="Close" onclick="cmClose()"><i class="ti ti-x"></i></button></div>
+</div>
 <div class="fb-overlay" id="mcOverlay" onclick="if(event.target===this)closeMessageCenter()">
   <div class="mc-box" role="dialog" aria-modal="true" aria-label="Message Center">
     <div class="mc-head"><b>Message Center</b><button type="button" id="mcReadAll" onclick="markAllMessagesRead()">Mark all as read</button><button type="button" id="mcClose" onclick="closeMessageCenter()" aria-label="Close"><i class="ti ti-x" style="font-size:16px"></i></button></div>
@@ -8509,6 +8697,7 @@ function renderOrgChart() {
     await api({ action: 'updateOne', filter: { _id: email }, update: { $set: { state: JSON.stringify(shared), updatedAt: new Date().toISOString() } } });
   }
   window.scanPendencies = async function (changed) {
+    cmRedraw();   // runs after every data load, View as and sign-out
     if (!user()) { active = []; messages = []; pulledFor = null; closeMessageCenter(); return draw(0); }
     if (!rawSRR.length) return;
     if (busy) { again = again || !!changed; return; }
