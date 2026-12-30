@@ -705,7 +705,7 @@ body.dashboard-blurred .content::after{background:rgba(15,23,42,0)}
 .filter-bar{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;width:100%}
 #tb-filter-row{gap:6px}
 #tb-filter-row *{box-sizing:border-box}
-/* room for the LOB filter and the bell: names shorten before the menu button leaves the screen */
+/* room for the filters and the bell: names shorten before the menu button leaves the screen */
 #tb-filter-row,#tb-filter-row .filter-bar,#tb-filter-row .ms-wrap{min-width:0}
 #tb-filter-row{flex:1 1 auto!important}
 #tb-filter-row .ms-trigger{width:100%}
@@ -736,6 +736,15 @@ body.dashboard-blurred .content::after{background:rgba(15,23,42,0)}
 .dv-btn i.spinning{animation:refreshSpin .6s cubic-bezier(.4,0,.2,1)}
 .dv-btn:hover{background:#E5EDF7}
 .dv-btn.active{background:var(--navy-900);color:#fff;font-weight:500}
+
+/* LOB buttons: pick one or more LOBs for every report */
+.lob-btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.lob-btns:empty{display:none}
+#page-summary .lob-btns{margin:0 0 14px}
+.lob-btn{font:600 12px var(--font);color:var(--navy-900);background:#fff;border:1px solid #B9C9DC;border-radius:20px;padding:7px 16px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+.lob-btn:hover{background:#E5EDF7}
+.lob-btn:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+.lob-btn.on{background:var(--navy-900);border-color:var(--navy-900);color:#fff}
 
 /* KPI */
 .kpi-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px;margin-top:4px}
@@ -1566,10 +1575,6 @@ tr:hover td:first-child,tr:hover td.col-grand{background:#f8fbff}
             <span class="filter-label">To</span>
             <div class="dp-wrap"><div class="dp-trigger" onclick="togglePicker('dp-cto-summary')"><i class="ti ti-calendar-event"></i><span id="dp-cto-summary-lbl" class="dp-placeholder">Pick Date</span></div><div class="dp-dropdown hidden" id="dp-cto-summary"></div></div>
           </div>
-          <div class="ms-wrap" id="msw-lob-summary">
-            <div class="ms-trigger" onclick="toggleMs('lob-summary')"><i class="ti ti-plane ms-icon"></i><span class="ms-label" id="msl-lob-summary">All LOBs</span><i class="ti ti-chevron-down ms-caret"></i></div>
-            <div class="ms-dropdown" id="msd-lob-summary"></div>
-          </div>
           <div class="ms-wrap" id="msw-owner-summary">
             <div class="ms-trigger" onclick="toggleMs('owner-summary')"><i class="ti ti-user ms-icon"></i><span class="ms-label" id="msl-owner-summary">All Owners</span><i class="ti ti-chevron-down ms-caret"></i></div>
             <div class="ms-dropdown" id="msd-owner-summary"></div>
@@ -1626,10 +1631,6 @@ tr:hover td:first-child,tr:hover td.col-grand{background:#f8fbff}
             <span class="filter-sep">–</span>
             <span class="filter-label">To</span>
             <div class="dp-wrap"><div class="dp-trigger" onclick="togglePicker('dp-cto-ops-lock-pendency')"><i class="ti ti-calendar-event"></i><span id="dp-cto-ops-lock-pendency-lbl" class="dp-placeholder">Pick Date</span></div><div class="dp-dropdown hidden" id="dp-cto-ops-lock-pendency"></div></div>
-          </div>
-          <div class="ms-wrap" id="msw-lob-ops-lock-pendency">
-            <div class="ms-trigger" onclick="toggleMs('lob-ops-lock-pendency')"><i class="ti ti-plane ms-icon"></i><span class="ms-label" id="msl-lob-ops-lock-pendency">All LOBs</span><i class="ti ti-chevron-down ms-caret"></i></div>
-            <div class="ms-dropdown" id="msd-lob-ops-lock-pendency"></div>
           </div>
           <div class="ms-wrap" id="msw-owner-ops-lock-pendency">
             <div class="ms-trigger" onclick="toggleMs('owner-ops-lock-pendency')"><i class="ti ti-user ms-icon"></i><span class="ms-label" id="msl-owner-ops-lock-pendency">All Owners</span><i class="ti ti-chevron-down ms-caret"></i></div>
@@ -1720,10 +1721,6 @@ tr:hover td:first-child,tr:hover td.col-grand{background:#f8fbff}
             <span class="filter-label">To</span>
             <div class="dp-wrap"><div class="dp-trigger" onclick="togglePicker('dp-cto-total-jobs')"><i class="ti ti-calendar-event"></i><span id="dp-cto-total-jobs-lbl" class="dp-placeholder">Pick Date</span></div><div class="dp-dropdown hidden" id="dp-cto-total-jobs"></div></div>
           </div>
-          <div class="ms-wrap" id="msw-lob-total-jobs">
-            <div class="ms-trigger" onclick="toggleMs('lob-total-jobs')"><i class="ti ti-plane ms-icon"></i><span class="ms-label" id="msl-lob-total-jobs">All LOBs</span><i class="ti ti-chevron-down ms-caret"></i></div>
-            <div class="ms-dropdown" id="msd-lob-total-jobs"></div>
-          </div>
           <div class="ms-wrap" id="msw-owner-total-jobs">
             <div class="ms-trigger" onclick="toggleMs('owner-total-jobs')"><i class="ti ti-user ms-icon"></i><span class="ms-label" id="msl-owner-total-jobs">All Owners</span><i class="ti ti-chevron-down ms-caret"></i></div>
             <div class="ms-dropdown" id="msd-owner-total-jobs"></div>
@@ -1794,10 +1791,6 @@ tr:hover td:first-child,tr:hover td.col-grand{background:#f8fbff}
             <span class="filter-sep">–</span>
             <span class="filter-label">To</span>
             <div class="dp-wrap"><div class="dp-trigger" onclick="togglePicker('dp-cto-unbilled-rev')"><i class="ti ti-calendar-event"></i><span id="dp-cto-unbilled-rev-lbl" class="dp-placeholder">Pick Date</span></div><div class="dp-dropdown hidden" id="dp-cto-unbilled-rev"></div></div>
-          </div>
-          <div class="ms-wrap" id="msw-lob-unbilled-rev">
-            <div class="ms-trigger" onclick="toggleMs('lob-unbilled-rev')"><i class="ti ti-plane ms-icon"></i><span class="ms-label" id="msl-lob-unbilled-rev">All LOBs</span><i class="ti ti-chevron-down ms-caret"></i></div>
-            <div class="ms-dropdown" id="msd-lob-unbilled-rev"></div>
           </div>
           <div class="ms-wrap" id="msw-owner-unbilled-rev">
             <div class="ms-trigger" onclick="toggleMs('owner-unbilled-rev')"><i class="ti ti-user ms-icon"></i><span class="ms-label" id="msl-owner-unbilled-rev">All Owners</span><i class="ti ti-chevron-down ms-caret"></i></div>
@@ -1894,10 +1887,6 @@ tr:hover td:first-child,tr:hover td.col-grand{background:#f8fbff}
             <span class="filter-sep">–</span>
             <span class="filter-label">To</span>
             <div class="dp-wrap"><div class="dp-trigger" onclick="togglePicker('dp-cto-unposted-cost')"><i class="ti ti-calendar-event"></i><span id="dp-cto-unposted-cost-lbl" class="dp-placeholder">Pick Date</span></div><div class="dp-dropdown hidden" id="dp-cto-unposted-cost"></div></div>
-          </div>
-          <div class="ms-wrap" id="msw-lob-unposted-cost">
-            <div class="ms-trigger" onclick="toggleMs('lob-unposted-cost')"><i class="ti ti-plane ms-icon"></i><span class="ms-label" id="msl-lob-unposted-cost">All LOBs</span><i class="ti ti-chevron-down ms-caret"></i></div>
-            <div class="ms-dropdown" id="msd-lob-unposted-cost"></div>
           </div>
           <div class="ms-wrap" id="msw-owner-unposted-cost">
             <div class="ms-trigger" onclick="toggleMs('owner-unposted-cost')"><i class="ti ti-user ms-icon"></i><span class="ms-label" id="msl-owner-unposted-cost">All Owners</span><i class="ti ti-chevron-down ms-caret"></i></div>
@@ -2372,8 +2361,8 @@ let rlsOwners = null; // Set of visible job-owner keys for the signed-in user; n
 let rlsZones = new Set(); // zones the signed-in user sees in full (their Admin Panel zone)
 
 // ── LOB ──────────────────────────────────────────────────────────────────
-// Every page opens on Air Export and Air Import together; the LOB filter (multi-select)
-// narrows them. The home illustration shows until the data has loaded.
+// Every page opens on Air Export and Air Import together; the LOB buttons
+// narrow them. The home illustration shows until the data has loaded.
 const LOB_PAGES = ['summary', 'ops-lock-pendency', 'total-jobs', 'unbilled-rev', 'unposted-cost'];
 
 // LOB as shown in the filter. Jobs carry "AIR EXPORT" / "AIR IMPORT"; charge lines carry it in
@@ -2413,13 +2402,63 @@ function updateLobLabel(pageId) {
   const s = msState['lob-' + pageId];
   el.textContent = s === null ? 'No LOB selected' : !s || !s.size ? 'All LOBs' : [...s].join(', ');
 }
+// LOB buttons at the top of every report: "All LOBs" plus one button per LOB.
+// Clicking a LOB shows only that LOB, clicking more LOBs adds them, clicking a picked one
+// takes it off; with nothing (or everything) picked the report is back on all LOBs.
+function lobNames(pageId) {
+  const picked = msState['lob-' + pageId];
+  return [...new Set([...allSRR.map(lobOf), ...(picked instanceof Set ? picked : [])])].filter(Boolean).sort();
+}
+function drawLobButtons(pageId) {
+  const page = document.getElementById('page-' + pageId);
+  if (!page || !document.getElementById('filterbar-' + pageId)) return;   // report pages only
+  let box = document.getElementById('lob-btns-' + pageId);
+  if (!box) {
+    box = document.createElement('div');
+    box.className = 'lob-btns';
+    box.id = 'lob-btns-' + pageId;
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', 'LOB');
+    const bar = page.querySelector(':scope > .filter-bar');   // sits in the top bar while the page is open
+    if (bar) bar.after(box); else page.prepend(box);
+  }
+  const names = lobNames(pageId);
+  const wanted = names.length > 1 ? ['', ...names] : [];       // one LOB only: nothing to choose; '' = All LOBs
+  // Redraw only when the LOBs change, so the button just clicked keeps the keyboard focus
+  if (box.children.length !== wanted.length || wanted.some((n, i) => box.children[i].dataset.lob !== n)) {
+    box.replaceChildren(...wanted.map(name => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'lob-btn';
+      b.dataset.lob = name;
+      b.textContent = name || 'All LOBs';
+      b.onclick = () => pickLob(pageId, name);
+      return b;
+    }));
+  }
+  const picked = msState['lob-' + pageId];
+  const some = picked instanceof Set && picked.size > 0;
+  [...box.children].forEach(b => {
+    const on = b.dataset.lob ? some && picked.has(b.dataset.lob) : !some;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on);
+  });
+}
+function pickLob(pageId, name) {
+  const cur = msState['lob-' + pageId];
+  const next = new Set(name && cur instanceof Set ? cur : []);
+  if (name) { if (next.has(name)) next.delete(name); else next.add(name); }
+  msState['lob-' + pageId] = next.size >= lobNames(pageId).length ? new Set() : next;
+  renderPage(pageId);
+  shareLobFilter(pageId);
+}
+
 // The LOB choice applies to every page at once, so the sidebar counts follow it
 function shareLobFilter(pageId) {
   const s = msState['lob-' + pageId];
   LOB_PAGES.forEach(p => {
     if (p === pageId) return;
     msState['lob-' + p] = s instanceof Set ? new Set(s) : s;
-    updateMsUI('lob-' + p);
   });
   updateLobLabel(pageId);
   updateMainMetricsBadges(pageId);
@@ -2988,7 +3027,7 @@ function syncUniversalFilters(oldSuffix, newSuffix) {
   if (oldQ && newQ) newQ.value = oldQ.value;
 
   // Job Owner / Zone multi-selects carry over to the next page
-  ['lob-', 'branch-', 'owner-', 'zone-'].forEach(prefix => {
+  ['branch-', 'owner-', 'zone-'].forEach(prefix => {
     const oldKey = prefix + oldSuffix, newKey = prefix + newSuffix;
     if (msState[oldKey] !== undefined && document.getElementById('msw-' + newKey)) {
       msState[newKey] = msState[oldKey] instanceof Set ? new Set(msState[oldKey]) : msState[oldKey];
@@ -3711,6 +3750,7 @@ function updateCutoffTexts() {
 setTimeout(updateCutoffTexts, 0);  // after the whole script has run
 
 function renderPage(pageId) {
+  drawLobButtons({ 'revenue-not-billed': 'unbilled-rev', 'cost-not-posted': 'unposted-cost' }[pageId] || pageId);
   updateCutoffTexts();
   // Every redraw rebuilds the table, so remember which rows were open and
   // reopen them afterwards (view switch, filters, refresh, coming back)
@@ -4689,7 +4729,7 @@ document.addEventListener('click', e => {
   }
 });
 
-// LOB filter: null = none picked, empty set = all
+// LOB buttons: empty set = all
 function applyAdditionalFilters(data, pageId) {
   const lobs = msState['lob-' + pageId];
   if (lobs === null) return [];
@@ -4789,7 +4829,6 @@ function toggleMsItem(id, value, isAll) {
 
   // Update trigger label
   updateMsUI(id);
-  if (id.startsWith('lob-')) shareLobFilter(pageId);
   // Dropdown stays open — no restoration needed since we didn't rebuild it
 }
 
@@ -4906,8 +4945,6 @@ function populateFilters(pageId, data) {
   buildMsDropdown('branch-' + pageId, branches);
   buildMsDropdown('owner-'  + pageId, owners);
   buildMsDropdown('zone-'   + pageId, zones);
-  // every LOB the user can see, whatever the period
-  buildMsDropdown('lob-'    + pageId, [...new Set(allSRR.map(lobOf))].sort());
 }
 
 function applyDropdownFilters(data, pageId) {
@@ -6172,7 +6209,7 @@ async function loadData() {
     applyDirectionField(rawSRR);
     rawJPA     = [];
     allUsers   = data.users      || [];
-    allSRR = airJobs(rawSRR);   // both LOBs - the LOB filter narrows them on the page
+    allSRR = airJobs(rawSRR);   // both LOBs - the LOB buttons narrow them on the page
     allJPA = [...rawJPA];
     // ETD/ETA charge-line data (Unposted Cost/Unbilled Revenue) comes bundled
     // in the same batch response - no separate endpoint for USA (unlike ID/TH's /api/wip)
