@@ -754,6 +754,7 @@ body.dashboard-blurred .content::after{background:rgba(15,23,42,0)}
 /* smaller screens: the labels go and everything tightens, so Refresh, the bell and the menu stay on screen */
 @media(max-width:1560px){#tb-filter-row .filter-label{display:none}#tb-filter-row .filter-select{min-width:132px;padding-left:12px;padding-right:24px}}
 @media(max-width:1400px){#tb-filter-row .lob-btns{gap:4px}#tb-filter-row .lob-btn{padding:7px 10px}#tb-filter-row .mp-trigger,#tb-filter-row .filter-date{padding-left:10px;padding-right:10px}#tb-filter-row .ms-trigger{padding-left:10px;padding-right:10px}}
+@media(max-width:1279px){.topbar{height:auto;min-height:var(--topbar)}#tb-filter-row{min-width:0;flex:1 1 auto!important}#tb-filter-row+.tb-spacer{display:none}#tb-filter-row .cs-wrap:has(select[id^="view-"]){flex:0 0 150px}#tb-filter-row .filter-bar{flex-wrap:wrap;row-gap:6px;padding:8px 0}#tb-filter-row .lob-btns{flex-wrap:wrap;justify-content:flex-end}}   /* second line, so the LOB buttons are never cut off */
 .lob-btn:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
 .lob-btn.on{background:var(--navy-900);border-color:var(--navy-900);color:#fff}
 
@@ -2421,9 +2422,11 @@ function updateLobLabel(pageId) {
 // All are selected at first and each click switches that LOB on or off, so the highlighted
 // buttons are always what the report shows. With all of them off the report is empty and says so.
 // State: empty set = all, null = none (as in the other filters).
+// Everyone gets the same buttons, also people whose own jobs are all in one LOB. The names come
+// from all loaded jobs; the reports still show only the jobs the user may see.
 function lobNames(pageId) {
   const picked = msState['lob-' + pageId];
-  return [...new Set([...allSRR.map(lobOf), ...(picked instanceof Set ? picked : [])])].filter(Boolean).sort();
+  return [...new Set([...airJobs(rawSRR).map(lobOf), ...(picked instanceof Set ? picked : [])])].filter(Boolean).sort();
 }
 function drawLobButtons(pageId) {
   const bar = document.getElementById('filterbar-' + pageId);   // sits in the top bar while the page is open
@@ -2438,12 +2441,9 @@ function drawLobButtons(pageId) {
     bar.append(box);
   }
   const names = lobNames(pageId);
-  // One LOB only has no buttons, so "none" could never be undone there (e.g. after View as)
-  if (names.length === 1 && msState['lob-' + pageId] === null) { msState['lob-' + pageId] = new Set(); shareLobFilter(pageId); }
-  const wanted = names.length > 1 ? names : [];                // one LOB only: nothing to choose
   // Redraw only when the LOBs change, so the button just clicked keeps the keyboard focus
-  if (box.children.length !== wanted.length || wanted.some((n, i) => box.children[i].dataset.lob !== n)) {
-    box.replaceChildren(...wanted.map(name => {
+  if (box.children.length !== names.length || names.some((n, i) => box.children[i].dataset.lob !== n)) {
+    box.replaceChildren(...names.map(name => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'lob-btn';
