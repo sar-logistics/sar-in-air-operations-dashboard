@@ -2180,6 +2180,10 @@ function toggleSidebar() {
 let currentRole = null;
 let allSRR = [];
 let rawSRR = [];
+// Commission charges are left out of every report: totals, lists, Summary and downloads.
+// Only the charge named "COMMISSION" - every other charge still counts.
+const isCommission = r => /^commission(\s+charges?)?$/i.test(String(r.charge || '').trim());
+const noCommission = list => (list || []).filter(r => !isCommission(r));
 let rawWIP  = [];
 let zoneMapping = []; // Sales Rep -> Zone reference data, for Zone segmentation
 let opsMapping = [];  // Ops Mapping tab: Job Owner -> Reporting To (with emails), for data access
@@ -5016,7 +5020,7 @@ async function refreshData(pageId) {
     allJPA   = [];
     // ETD/ETA charge-line data (Unposted Cost/Unbilled Revenue) comes bundled
     // in the same batch response - no separate endpoint for USA (unlike ID/TH's /api/wip)
-    rawWIP = data.etdEta || [];
+    rawWIP = noCommission(data.etdEta);
     dataSyncAt = data.lastSyncAt || dataSyncAt;
     zoneMapping = data.zoneMapping || [];
     opsMapping = data.opsMapping || [];
@@ -5986,7 +5990,7 @@ async function loadData() {
     allJPA = [...rawJPA];
     // ETD/ETA charge-line data (Unposted Cost/Unbilled Revenue) comes bundled
     // in the same batch response - no separate endpoint for USA (unlike ID/TH's /api/wip)
-    rawWIP = data.etdEta || [];
+    rawWIP = noCommission(data.etdEta);
     dataSyncAt = data.lastSyncAt || dataSyncAt;
     console.log('[loadData] ETD/ETA records:', rawWIP.length);
     zoneMapping = data.zoneMapping || [];
