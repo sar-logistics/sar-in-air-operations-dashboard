@@ -137,10 +137,15 @@ body{font-family:var(--font);background:var(--bg);color:var(--text1);font-size:1
 .tbl-wrap .empty-wrap{position:sticky;left:12px;width:calc(100cqw - 24px)}
 .empty-title{font-size:14px;font-weight:700;color:var(--text1)}
 .empty-sub{font-size:12px;color:var(--text3)}
-.es-ship{animation:esBob 3s ease-in-out infinite;transform-origin:center}
-.es-wave{animation:esWave 4s linear infinite}
+.empty-wrap svg.es-sky{width:180px;border-radius:12px;background:linear-gradient(#BFDBFE,#EAF3FF)}
+.es-plane{animation:esBob 3s ease-in-out infinite;transform-origin:center}
+.es-cloud{animation:esCloud 14s linear infinite}
+.es-cloud.fast{animation-duration:7s}
+.es-trail path{stroke-dasharray:7 5;animation:esTrail .7s linear infinite}
+@media (prefers-reduced-motion:reduce){.es-plane,.es-cloud,.es-trail path{animation:none}}
 @keyframes esBob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(2px) rotate(1deg)}}
-@keyframes esWave{from{transform:translateX(0)}to{transform:translateX(-40px)}}
+@keyframes esCloud{to{transform:translateX(-160px)}}
+@keyframes esTrail{to{stroke-dashoffset:-12}}
 .es-check circle{stroke-dasharray:190;stroke-dashoffset:190;animation:tkDraw .7s .1s ease-out forwards}
 .es-check path{stroke-dasharray:50;stroke-dashoffset:50;animation:tkDraw .45s .7s ease-out forwards}
 .es-burst i{position:absolute;width:6px;height:6px;border-radius:50%;animation:dvSpark .9s .9s cubic-bezier(.2,.8,.3,1) both}
@@ -3854,18 +3859,25 @@ function progressDone() {
 function noLobPicked() { return msState['lob-' + lastFilterPageDivId] === null; }
 function emptyStateRow(kind, title, sub) {
   // nothing to show because every LOB is off: say that, not "All clear!"
-  if (noLobPicked()) { kind = 'sea'; title = 'No LOB selected'; sub = 'Click a LOB button at the top to see its jobs.'; }
-  const sea = `<svg viewBox="0 0 160 70"><defs><clipPath id="esClip"><rect width="160" height="70"/></clipPath></defs>
-    <g clip-path="url(#esClip)"><circle cx="128" cy="18" r="8" fill="#FDE68A" opacity=".8"/>
-    <g class="es-ship"><rect x="66" y="30" width="7" height="8" fill="#E6EDF6"/><rect x="66" y="28.5" width="7" height="2" fill="#C8553D"/>
-    <rect x="76" y="34" width="6" height="4.5" fill="#3B6EA8"/><rect x="82.6" y="34" width="6" height="4.5" fill="#E0A43A"/><rect x="89.2" y="34" width="6" height="4.5" fill="#2E8B8B"/>
-    <path d="M58 38.5H100L105 37.5L101 45Q100 46.5 98 46.5H63Q61 46.5 60 45Z" fill="#1E3A5F"/><path d="M60.5 44H102L101 45Q100 46.5 98 46.5H63Q61 46.5 60.5 45Z" fill="#B5483A"/></g>
-    <g class="es-wave" fill="#BFDBFE" opacity=".8"><path d="M0 46 Q10 42 20 46 T40 46 T60 46 T80 46 T100 46 T120 46 T140 46 T160 46 T180 46 T200 46 V70 H0Z"/></g>
-    <g class="es-wave" fill="#93C5FD" opacity=".6" style="animation-duration:6s;animation-direction:reverse"><path d="M0 52 Q10 48 20 52 T40 52 T60 52 T80 52 T100 52 T120 52 T140 52 T160 52 T180 52 T200 52 V70 H0Z"/></g></g></svg>`;
+  if (noLobPicked()) { kind = 'plane'; title = 'No LOB selected'; sub = 'Click a LOB button at the top to see its jobs.'; }
+  const plane = `<svg class="es-sky" viewBox="0 0 160 70" aria-hidden="true"><g><circle cx="136" cy="15" r="7" fill="#FDE68A"/>
+    <g fill="#fff"><g class="es-cloud slow"><path transform="translate(8 8) scale(0.9)" d="M4 12a4 4 0 0 1 .6-8A6 6 0 0 1 16 3.2 4.6 4.6 0 0 1 21 12Z"/><path transform="translate(92 14) scale(0.8)" d="M4 12a4 4 0 0 1 .6-8A6 6 0 0 1 16 3.2 4.6 4.6 0 0 1 21 12Z"/><path transform="translate(52 50) scale(0.7)" d="M4 12a4 4 0 0 1 .6-8A6 6 0 0 1 16 3.2 4.6 4.6 0 0 1 21 12Z"/><path transform="translate(168 8) scale(0.9)" d="M4 12a4 4 0 0 1 .6-8A6 6 0 0 1 16 3.2 4.6 4.6 0 0 1 21 12Z"/><path transform="translate(252 14) scale(0.8)" d="M4 12a4 4 0 0 1 .6-8A6 6 0 0 1 16 3.2 4.6 4.6 0 0 1 21 12Z"/><path transform="translate(212 50) scale(0.7)" d="M4 12a4 4 0 0 1 .6-8A6 6 0 0 1 16 3.2 4.6 4.6 0 0 1 21 12Z"/></g></g>
+    <g class="es-plane"><g transform="rotate(-6 80 36)">
+    <g class="es-trail" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M46 35H22"/><path d="M44 39.5H28"/></g>
+    <path d="M74 33L66 22H70.5L84 33Z" fill="#9DB4D0"/>
+    <path d="M51 32L45 19H51.5L62 31Z" fill="#1F3A6E"/>
+    <path d="M47 33Q49 30.5 56 30.5H98Q108 30.5 113 35.5Q114.5 37.2 112.5 38.5Q108 41 98 41H64Q54 41 47 33Z" fill="#fff" stroke="#B9C9DC" stroke-width=".7"/>
+    <path d="M52.5 37.4Q58 41 64 41H98Q108 41 112.5 38.5Q113.3 38 113.5 37.4Z" fill="#1F3A6E"/>
+    <path d="M103.5 32.2H107.5Q110 33.4 111.4 34.8H104.5Z" fill="#3B6EA8"/>
+    <g fill="#3B6EA8"><rect x="61" y="33" width="2.2" height="2.6" rx=".9"/><rect x="65" y="33" width="2.2" height="2.6" rx=".9"/><rect x="69" y="33" width="2.2" height="2.6" rx=".9"/><rect x="73" y="33" width="2.2" height="2.6" rx=".9"/><rect x="77" y="33" width="2.2" height="2.6" rx=".9"/><rect x="81" y="33" width="2.2" height="2.6" rx=".9"/><rect x="85" y="33" width="2.2" height="2.6" rx=".9"/><rect x="89" y="33" width="2.2" height="2.6" rx=".9"/><rect x="93" y="33" width="2.2" height="2.6" rx=".9"/><rect x="97" y="33" width="2.2" height="2.6" rx=".9"/></g>
+    <path d="M44 33.5L39.5 29.5H43.5L53 34.5H46Z" fill="#C8553D"/>
+    <rect x="75" y="42" width="10" height="4.6" rx="2.3" fill="#3B6EA8"/>
+    <path d="M78 37.5H90L70 51.5H65Z" fill="#6E8FB8"/></g></g>
+    <g fill="#fff"><g class="es-cloud fast"><path transform="translate(20 50) scale(1.25)" d="M4 12a4 4 0 0 1 .6-8A6 6 0 0 1 16 3.2 4.6 4.6 0 0 1 21 12Z"/><path transform="translate(112 46) scale(1.05)" d="M4 12a4 4 0 0 1 .6-8A6 6 0 0 1 16 3.2 4.6 4.6 0 0 1 21 12Z"/><path transform="translate(180 50) scale(1.25)" d="M4 12a4 4 0 0 1 .6-8A6 6 0 0 1 16 3.2 4.6 4.6 0 0 1 21 12Z"/><path transform="translate(272 46) scale(1.05)" d="M4 12a4 4 0 0 1 .6-8A6 6 0 0 1 16 3.2 4.6 4.6 0 0 1 21 12Z"/></g></g></g></svg>`;
   const check = `<div style="position:relative"><svg class="es-check" viewBox="0 0 64 64" style="width:64px"><circle cx="32" cy="32" r="29" fill="#F0FDF4" stroke="#22C55E" stroke-width="3"/>
     <path d="M20 33l8 8 16-17" fill="none" stroke="#16A34A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <span class="es-burst">${[0,1,2,3,4,5,6,7].map(i => { const a = i * Math.PI / 4; return `<i style="left:29px;top:29px;background:${['#22C55E','#60A5FA','#F59E0B','#A78BFA'][i % 4]};--dx:${Math.cos(a) * 42}px;--dy:${Math.sin(a) * 42}px"></i>`; }).join('')}</span></div>`;
-  return `<tr class="empty-state"><td colspan="99"><div class="empty-wrap">${kind === 'clear' ? check : sea}
+  return `<tr class="empty-state"><td colspan="99"><div class="empty-wrap">${kind === 'clear' ? check : plane}
     <div class="empty-title">${title}</div><div class="empty-sub">${sub}</div></div></td></tr>`;
 }
 
@@ -4125,7 +4137,7 @@ function renderTotalJobs() {
     });
   });
 
-  if (!Object.keys(totalMap).length) h = emptyStateRow('sea', 'No jobs for this period', 'Try another month or clear some filters.');
+  if (!Object.keys(totalMap).length) h = emptyStateRow('plane', 'No jobs for this period', 'Try another month or clear some filters.');
   const tbody = document.getElementById('tbody-total-jobs'); if (tbody) tbody.innerHTML = h;
 }
 function renderOpsLockPendency() {
