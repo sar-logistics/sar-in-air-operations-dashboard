@@ -132,6 +132,9 @@ body{font-family:var(--font);background:var(--bg);color:var(--text1);font-size:1
 .empty-state td{padding:38px 12px!important;text-align:center;background:#fff!important}
 .empty-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;animation:pageFadeIn .5s ease both}
 .empty-wrap svg{width:150px;height:auto}
+/* the message stays in the middle of the visible part of a wide table */
+.tbl-wrap:has(.empty-state){container-type:inline-size}
+.tbl-wrap .empty-wrap{position:sticky;left:12px;width:calc(100cqw - 24px)}
 .empty-title{font-size:14px;font-weight:700;color:var(--text1)}
 .empty-sub{font-size:12px;color:var(--text3)}
 .es-ship{animation:esBob 3s ease-in-out infinite;transform-origin:center}
@@ -2407,7 +2410,8 @@ function updateLobLabel(pageId) {
 }
 // LOB buttons in the top bar, right before Refresh, on every report: one per LOB, multi-select.
 // All are selected at first and each click switches that LOB on or off, so the highlighted
-// buttons are always what the report shows; switching off the last one selects all again.
+// buttons are always what the report shows. With all of them off the report is empty and says so.
+// State: empty set = all, null = none (as in the other filters).
 function lobNames(pageId) {
   const picked = msState['lob-' + pageId];
   return [...new Set([...allSRR.map(lobOf), ...(picked instanceof Set ? picked : [])])].filter(Boolean).sort();
@@ -2425,6 +2429,8 @@ function drawLobButtons(pageId) {
     bar.append(box);
   }
   const names = lobNames(pageId);
+  // One LOB only has no buttons, so "none" could never be undone there (e.g. after View as)
+  if (names.length === 1 && msState['lob-' + pageId] === null) { msState['lob-' + pageId] = new Set(); shareLobFilter(pageId); }
   const wanted = names.length > 1 ? names : [];                // one LOB only: nothing to choose
   // Redraw only when the LOBs change, so the button just clicked keeps the keyboard focus
   if (box.children.length !== wanted.length || wanted.some((n, i) => box.children[i].dataset.lob !== n)) {
@@ -2441,16 +2447,16 @@ function drawLobButtons(pageId) {
   const picked = msState['lob-' + pageId];
   const some = picked instanceof Set && picked.size > 0;
   [...box.children].forEach(b => {
-    const on = !some || picked.has(b.dataset.lob);   // empty set = all
+    const on = some ? picked.has(b.dataset.lob) : picked !== null;
     b.classList.toggle('on', on);
     b.setAttribute('aria-pressed', on);
   });
 }
 function pickLob(pageId, name) {
   const cur = msState['lob-' + pageId];
-  const next = new Set(cur instanceof Set && cur.size ? cur : lobNames(pageId));   // empty set = all
+  const next = new Set(cur === null ? [] : cur instanceof Set && cur.size ? cur : lobNames(pageId));
   if (next.has(name)) next.delete(name); else next.add(name);
-  msState['lob-' + pageId] = next.size >= lobNames(pageId).length ? new Set() : next;
+  msState['lob-' + pageId] = !next.size ? null : next.size >= lobNames(pageId).length ? new Set() : next;
   renderPage(pageId);
   shareLobFilter(pageId);
 }
@@ -3845,7 +3851,10 @@ function progressDone() {
 }
 
 // Friendly empty-table pictures
+function noLobPicked() { return msState['lob-' + lastFilterPageDivId] === null; }
 function emptyStateRow(kind, title, sub) {
+  // nothing to show because every LOB is off: say that, not "All clear!"
+  if (noLobPicked()) { kind = 'sea'; title = 'No LOB selected'; sub = 'Click a LOB button at the top to see its jobs.'; }
   const sea = `<svg viewBox="0 0 160 70"><defs><clipPath id="esClip"><rect width="160" height="70"/></clipPath></defs>
     <g clip-path="url(#esClip)"><circle cx="128" cy="18" r="8" fill="#FDE68A" opacity=".8"/>
     <g class="es-ship"><rect x="66" y="30" width="7" height="8" fill="#E6EDF6"/><rect x="66" y="28.5" width="7" height="2" fill="#C8553D"/>
@@ -3934,7 +3943,7 @@ function summaryMotion() {
   // the month bars on the left grow each time a checkpoint is picked
   const orig = window.sumShowDetail;
   if (orig && !orig._grow) {
-    window.sumShowDetail = function (si) { orig(si); growBars(document.getElementById('sumDetailPanel')); };
+    window.sumShowDetail = function (si) { if (!document.getElementById('sumDetailPanel')) return; orig(si); growBars(document.getElementById('sumDetailPanel')); };
     window.sumShowDetail._grow = true;
   }
 }
@@ -7445,6 +7454,7 @@ function renderSummary() {
   const filtered  = applyAdditionalFilters(applyDropdownFilters(inPeriod, pageId), pageId);
   populateFilters(pageId, inPeriod);
 
+  if (noLobPicked()) { container.innerHTML = '<table style="width:100%"><tbody>' + emptyStateRow() + '</tbody></table>'; return; }
   if (!cols.length) { container.innerHTML = '<div style="padding:40px;color:#94a3b8;text-align:center">No data for the selected period.</div>'; return; }
 
   // Revenue Not Billed / Cost Not Posted use a genuinely different data
