@@ -737,12 +737,15 @@ body.dashboard-blurred .content::after{background:rgba(15,23,42,0)}
 .dv-btn:hover{background:#E5EDF7}
 .dv-btn.active{background:var(--navy-900);color:#fff;font-weight:500}
 
-/* LOB buttons: pick one or more LOBs for every report */
-.lob-btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+/* LOB buttons, in the top bar before Refresh: pick one or more LOBs for every report */
+.lob-btns{display:flex;gap:6px;margin-left:auto;flex-shrink:0}
 .lob-btns:empty{display:none}
-#page-summary .lob-btns{margin:0 0 14px}
-.lob-btn{font:600 12px var(--font);color:var(--navy-900);background:#fff;border:1px solid #B9C9DC;border-radius:20px;padding:7px 16px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+#tb-filter-row:has(.lob-btns)+.tb-spacer{display:none}   /* LOB buttons right next to Refresh */
+.lob-btn{font:600 12px var(--font);color:var(--navy-900);background:#fff;border:1px solid #B9C9DC;border-radius:20px;padding:7px 13px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
 .lob-btn:hover{background:#E5EDF7}
+/* smaller screens: the labels go and everything tightens, so Refresh, the bell and the menu stay on screen */
+@media(max-width:1560px){#tb-filter-row .filter-label{display:none}#tb-filter-row .filter-select{min-width:132px;padding-left:12px;padding-right:24px}}
+@media(max-width:1400px){#tb-filter-row .lob-btns{gap:4px}#tb-filter-row .lob-btn{padding:7px 10px}#tb-filter-row .mp-trigger,#tb-filter-row .filter-date{padding-left:10px;padding-right:10px}#tb-filter-row .ms-trigger{padding-left:10px;padding-right:10px}}
 .lob-btn:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
 .lob-btn.on{background:var(--navy-900);border-color:var(--navy-900);color:#fff}
 
@@ -1443,6 +1446,7 @@ tr:hover td:first-child,tr:hover td.col-grand{background:#f8fbff}
     <div class="tb-divider"></div>
     <div id="tb-filter-row" style="display:flex;align-items:center;gap:8px;flex:1"><!-- filters injected here --></div>
     <div class="tb-spacer"></div>
+    <button class="tb-hamburger-btn tb-refresh-btn" id="tbRefreshBtn" onclick="refreshCurrentPage()" title="Refresh data" style="display:none"><i class="ti ti-refresh"></i></button>
     <!-- New-data bell: rings when a sync has finished pushing new data (01-Dec-2026) -->
     <div class="tb-bell" id="tbBell">
       <button class="tb-bell-btn" id="tbBellBtn" type="button" aria-label="Notifications" aria-haspopup="true" aria-expanded="false">
@@ -1463,7 +1467,6 @@ tr:hover td:first-child,tr:hover td.col-grand{background:#f8fbff}
         <button class="tb-mc-link" type="button" onclick="openMessageCenter()"><i class="ti ti-mail"></i>Message Center<span class="mc-badge"></span></button>
       </div>
     </div>
-    <button class="tb-hamburger-btn tb-refresh-btn" id="tbRefreshBtn" onclick="refreshCurrentPage()" title="Refresh data" style="display:none"><i class="ti ti-refresh"></i></button>
     <div class="tb-hamburger-menu">
       <button class="tb-hamburger-btn" onclick="toggleUserMenu()" id="userMenuBtn">
         <i class="ti ti-menu-2"></i>
@@ -2402,16 +2405,16 @@ function updateLobLabel(pageId) {
   const s = msState['lob-' + pageId];
   el.textContent = s === null ? 'No LOB selected' : !s || !s.size ? 'All LOBs' : [...s].join(', ');
 }
-// LOB buttons at the top of every report: "All LOBs" plus one button per LOB.
-// Clicking a LOB shows only that LOB, clicking more LOBs adds them, clicking a picked one
-// takes it off; with nothing (or everything) picked the report is back on all LOBs.
+// LOB buttons in the top bar, right before Refresh, on every report: one per LOB, multi-select.
+// All are selected at first and each click switches that LOB on or off, so the highlighted
+// buttons are always what the report shows; switching off the last one selects all again.
 function lobNames(pageId) {
   const picked = msState['lob-' + pageId];
   return [...new Set([...allSRR.map(lobOf), ...(picked instanceof Set ? picked : [])])].filter(Boolean).sort();
 }
 function drawLobButtons(pageId) {
-  const page = document.getElementById('page-' + pageId);
-  if (!page || !document.getElementById('filterbar-' + pageId)) return;   // report pages only
+  const bar = document.getElementById('filterbar-' + pageId);   // sits in the top bar while the page is open
+  if (!bar) return;                                             // report pages only
   let box = document.getElementById('lob-btns-' + pageId);
   if (!box) {
     box = document.createElement('div');
@@ -2419,11 +2422,10 @@ function drawLobButtons(pageId) {
     box.id = 'lob-btns-' + pageId;
     box.setAttribute('role', 'group');
     box.setAttribute('aria-label', 'LOB');
-    const bar = page.querySelector(':scope > .filter-bar');   // sits in the top bar while the page is open
-    if (bar) bar.after(box); else page.prepend(box);
+    bar.append(box);
   }
   const names = lobNames(pageId);
-  const wanted = names.length > 1 ? ['', ...names] : [];       // one LOB only: nothing to choose; '' = All LOBs
+  const wanted = names.length > 1 ? names : [];                // one LOB only: nothing to choose
   // Redraw only when the LOBs change, so the button just clicked keeps the keyboard focus
   if (box.children.length !== wanted.length || wanted.some((n, i) => box.children[i].dataset.lob !== n)) {
     box.replaceChildren(...wanted.map(name => {
@@ -2431,7 +2433,7 @@ function drawLobButtons(pageId) {
       b.type = 'button';
       b.className = 'lob-btn';
       b.dataset.lob = name;
-      b.textContent = name || 'All LOBs';
+      b.textContent = name;
       b.onclick = () => pickLob(pageId, name);
       return b;
     }));
@@ -2439,15 +2441,15 @@ function drawLobButtons(pageId) {
   const picked = msState['lob-' + pageId];
   const some = picked instanceof Set && picked.size > 0;
   [...box.children].forEach(b => {
-    const on = b.dataset.lob ? some && picked.has(b.dataset.lob) : !some;
+    const on = !some || picked.has(b.dataset.lob);   // empty set = all
     b.classList.toggle('on', on);
     b.setAttribute('aria-pressed', on);
   });
 }
 function pickLob(pageId, name) {
   const cur = msState['lob-' + pageId];
-  const next = new Set(name && cur instanceof Set ? cur : []);
-  if (name) { if (next.has(name)) next.delete(name); else next.add(name); }
+  const next = new Set(cur instanceof Set && cur.size ? cur : lobNames(pageId));   // empty set = all
+  if (next.has(name)) next.delete(name); else next.add(name);
   msState['lob-' + pageId] = next.size >= lobNames(pageId).length ? new Set() : next;
   renderPage(pageId);
   shareLobFilter(pageId);
