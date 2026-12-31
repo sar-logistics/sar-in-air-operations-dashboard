@@ -746,9 +746,9 @@ body.dashboard-blurred .content::after{background:rgba(15,23,42,0)}
 .dv-btn.active{background:var(--navy-900);color:#fff;font-weight:500}
 
 /* LOB buttons, in the top bar before Refresh: pick one or more LOBs for every report */
-.lob-btns{display:flex;gap:6px;margin-left:auto;flex-shrink:0}
+.lob-btns{display:flex;gap:6px;flex-shrink:0}   /* right after the Zones filter */
 .lob-btns:empty{display:none}
-#tb-filter-row:has(.lob-btns)+.tb-spacer{display:none}   /* LOB buttons right next to Refresh */
+#tb-filter-row:has(.lob-btns)+.tb-spacer{display:none}   /* the filters may use the whole bar */
 .lob-btn{font:600 12px var(--font);color:var(--navy-900);background:#fff;border:1px solid #B9C9DC;border-radius:20px;padding:7px 13px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
 .lob-btn:hover{background:#E5EDF7}
 /* smaller screens: the labels go and everything tightens, so Refresh, the bell and the menu stay on screen */
@@ -2418,7 +2418,7 @@ function updateLobLabel(pageId) {
   const s = msState['lob-' + pageId];
   el.textContent = s === null ? 'No LOB selected' : !s || !s.size ? (lobNames(pageId).length === 1 ? lobNames(pageId)[0] : 'All LOBs') : [...s].join(', ');
 }
-// LOB buttons in the top bar, right before Refresh, on every report: one per LOB, multi-select.
+// LOB buttons in the top bar, right after the Zones filter, on every report: one per LOB, multi-select.
 // All are selected at first and each click switches that LOB on or off, so the highlighted
 // buttons are always what the report shows. With all of them off the report is empty and says so.
 // State: empty set = all, null = none (as in the other filters).
