@@ -2416,17 +2416,17 @@ function updateLobLabel(pageId) {
   const el = document.getElementById('sidebar-direction-label');
   if (!el) return;
   const s = msState['lob-' + pageId];
-  el.textContent = s === null ? 'No LOB selected' : !s || !s.size ? 'All LOBs' : [...s].join(', ');
+  el.textContent = s === null ? 'No LOB selected' : !s || !s.size ? (lobNames(pageId).length === 1 ? lobNames(pageId)[0] : 'All LOBs') : [...s].join(', ');
 }
 // LOB buttons in the top bar, right before Refresh, on every report: one per LOB, multi-select.
 // All are selected at first and each click switches that LOB on or off, so the highlighted
 // buttons are always what the report shows. With all of them off the report is empty and says so.
 // State: empty set = all, null = none (as in the other filters).
-// Everyone gets the same buttons, also people whose own jobs are all in one LOB. The names come
-// from all loaded jobs; the reports still show only the jobs the user may see.
+// Everyone gets buttons for the LOBs of their own jobs: one LOB = one button. Someone without
+// any jobs gets every LOB.
 function lobNames(pageId) {
   const picked = msState['lob-' + pageId];
-  return [...new Set([...airJobs(rawSRR).map(lobOf), ...(picked instanceof Set ? picked : [])])].filter(Boolean).sort();
+  return [...new Set([...(allSRR.length ? allSRR : airJobs(rawSRR)).map(lobOf), ...(picked instanceof Set ? picked : [])])].filter(Boolean).sort();
 }
 function drawLobButtons(pageId) {
   const bar = document.getElementById('filterbar-' + pageId);   // sits in the top bar while the page is open
@@ -2460,6 +2460,7 @@ function drawLobButtons(pageId) {
     b.classList.toggle('on', on);
     b.setAttribute('aria-pressed', on);
   });
+  updateLobLabel(pageId);   // the label under the logo always matches the buttons
 }
 function pickLob(pageId, name) {
   const cur = msState['lob-' + pageId];
